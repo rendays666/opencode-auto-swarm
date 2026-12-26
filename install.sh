@@ -12,7 +12,13 @@ if [ -f "$CONFIG_DIR/opencode.jsonc" ] && [ ! -f "$CONFIG_DIR/opencode.jsonc.bak
   cp "$CONFIG_DIR/opencode.jsonc" "$CONFIG_DIR/opencode.jsonc.bak"
 fi
 
-cp "$REPO_DIR/config/AGENTS.md" "$CONFIG_DIR/AGENTS.md"
+# Keep the user's own AGENTS.md: back it up on first install only
+AGENTS="$CONFIG_DIR/AGENTS.md"
+if [ -f "$AGENTS" ] && [ ! -f "$AGENTS.bak" ] && ! grep -q '^# Global instructions — Auto-Swarm' "$AGENTS"; then
+  cp "$AGENTS" "$AGENTS.bak"
+  echo "Backed up your AGENTS.md to $AGENTS.bak"
+fi
+cp "$REPO_DIR/config/AGENTS.md" "$AGENTS"
 cp "$REPO_DIR/config/agents/"*.md "$CONFIG_DIR/agents/"
 cp "$REPO_DIR/config/commands/"*.md "$CONFIG_DIR/commands/"
 rm -rf "$CONFIG_DIR/skills/auto-swarm"

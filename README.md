@@ -50,13 +50,8 @@ Di HP hanya boleh analisis/drafting. Untuk build/install/test/deploy, swarm meng
 
 ## Uninstall
 
-Hapus file yang ditambahkan:
-
 ```sh
-rm -f ~/.config/opencode/AGENTS.md
-rm -f ~/.config/opencode/agents/swarm-*.md
-rm -f ~/.config/opencode/commands/swarm.md
-rm -rf ~/.config/opencode/skills/auto-swarm
+sh uninstall.sh
 ```
 
-Lalu kembalikan `~/.config/opencode/opencode.jsonc.bak` bila ada, dan hapus `default_agent`/`model` yang terkait auto-swarm.
+`AGENTS.md` lama dikembalikan dari `AGENTS.md.bak` bila ada. Kembalikan `opencode.jsonc.bak` secara manual bila perlu, atau hapus `default_agent`/`model` terkait auto-swarm.
